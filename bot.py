@@ -1,31 +1,28 @@
-import os
-from telegram import Update
-from telegram.ext import Application, CommandHandler, ContextTypes
+from telegram.ext import Application, CommandHandler
 
-# Cargar variables de entorno
-from dotenv import load_dotenv
-load_dotenv()
-
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+async def start(update, context):
     await update.message.reply_text('Hola! Soy tu bot de señales de apuestas. Usa /senal para obtener una señal.')
 
-async def senal(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+async def senal(update, context):
     await update.message.reply_text('Señal de apuesta: Apuesta por el equipo X a ganar.')
 
-def main() -> None:
-    # Usar variable de entorno para el token
-    BOT_TOKEN = os.getenv('BOT_TOKEN')
+def main():
+    # Token DIRECTO - sin variables de entorno
+    TOKEN = "8424998387:AAEC2SWituZSXA5w1e-Twcujfm5lRGB3FOI"
     
-    if not BOT_TOKEN:
-        print("ERROR: No se encontró BOT_TOKEN")
-        return
+    # Crear la aplicación
+    app = Application.builder().token(TOKEN).build()
     
-    application = Application.builder().token(BOT_TOKEN).build()
-    application.add_handler(CommandHandler("start", start))
-    application.add_handler(CommandHandler("senal", senal))
+    # Agregar comandos
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("senal", senal))
     
-    print("Bot iniciado! Ejecutándose 24/7...")
-    application.run_polling()
+    print("🤖 Bot INICIADO correctamente!")
+    print("📱 Ve a Telegram y escribe /start a tu bot")
+    print("⏹️  Presiona Ctrl + C para detener")
+    
+    # Iniciar el bot
+    app.run_polling()
 
 if __name__ == '__main__':
     main()
